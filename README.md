@@ -1,6 +1,6 @@
 # Folio
 
-A stock research website for beginners, available in English, Traditional Chinese and Simplified Chinese. Built with browser JavaScript, HTML and CSS. The font stack uses the Apple system font on Apple devices. The interface uses continuous corners where supported and rounded corners elsewhere.
+A stock research website for beginners, available in English, Traditional Chinese and Simplified Chinese. Built with browser JavaScript, HTML and CSS. 
 
 ## Run locally
 
