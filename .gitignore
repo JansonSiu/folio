@@ -1,0 +1,12 @@
+# Local macOS files
+.DS_Store
+
+# Python refresh scripts
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local environment overrides
+.env
+.env.*
+!.env.example

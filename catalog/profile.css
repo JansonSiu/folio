@@ -1,0 +1,73 @@
+.external-profile {
+  width: 100%;
+  margin: 1rem auto 3rem;
+  color: #182137;
+}
+.external-profile .external-heading {
+  position: static;
+  display: block;
+  padding: 0;
+  margin-bottom: 2rem;
+  background: transparent;
+  border: 0;
+}
+.external-profile h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.14;
+  margin: 0.65rem 0;
+  letter-spacing: -0.045em;
+}
+.external-profile h2 {
+  font-size: 1.4rem;
+  margin: 0 0 0.7rem;
+  letter-spacing: -0.03em;
+}
+.external-profile h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+.external-profile .external-meta,
+.external-metrics p {
+  font-size: 0.9rem;
+  color: #546277;
+}
+.external-panel {
+  margin: 1rem 0;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  background: white;
+  border: 1px solid #dfe3eb;
+  border-radius: 1.3rem;
+}
+.external-panel iframe {
+  display: block;
+  border: none;
+  width: 100%;
+  height: 300px;
+  margin: 1rem 0;
+}
+.external-metrics {
+  display: grid;
+  gap: 1.3rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  margin: 1.4rem 0;
+}
+.external-metrics > div {
+  border-top: 1px solid #e1e6ef;
+  padding-top: 0.9rem;
+}
+.external-metrics strong {
+  display: block;
+  font-size: 1.55rem;
+  margin: 0.65rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.external-metrics p {
+  line-height: 1.5;
+  margin: 0;
+}
+.external-source {
+  color: #3f4c73;
+  font-size: 0.9rem;
+  text-underline-offset: 0.22em;
+  text-decoration: underline;
+}
