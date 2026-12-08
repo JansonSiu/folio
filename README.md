@@ -2,6 +2,10 @@
 
 A stock research website for beginners, available in English, Traditional Chinese and Simplified Chinese. Built with browser JavaScript, HTML and CSS. 
 
+**[Open Folio](https://jansonsiu.github.io/folio/)** · [Explore Apple](https://jansonsiu.github.io/folio/#stock/AAPL)
+
+Open the public website in any modern browser. No account or installation is required.
+
 ## Run locally
 
 From this folder, run:
