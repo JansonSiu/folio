@@ -1,3 +1,4 @@
+import { earningsCall } from "./earnings-call.js";
 import { companyFacts } from "./company-facts.js";
 import { companies, locales, t } from "./copy.js";
 import {
@@ -615,6 +616,7 @@ async function renderPage(id) {
           }),
         );
     }
+    if (id === version) main.append(earningsCall(lang));
     return;
   }
   main.innerHTML = "<p>" + tr("loading") + "</p>";
@@ -631,7 +633,7 @@ async function renderPage(id) {
     title(s, c.name) +
     '<div id="external"></div>';
   mountExternalProfile(document.querySelector("#external"), c, lang);
-  main.append(companyFacts(c, lang));
+  main.append(companyFacts(c, lang), earningsCall(lang));
 }
 main.addEventListener("click", (e) => {
   const b = e.target.closest("[data-save]");
