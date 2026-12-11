@@ -22,11 +22,13 @@ Upload the contents of this folder, including the assets, data and catalog direc
 
 ## What the data covers
 
-- Company search starts at two characters. Matches include company names, tickers, common brand names and selected Chinese aliases. The directory covers Nasdaq, NYSE and NYSE American stocks and depositary receipts. Results appear from a bundled snapshot.
+- Company search accepts single-letter tickers and starts matching names at two characters. Matches include company names, tickers, common brand names and selected Chinese aliases. The directory covers Nasdaq, NYSE and NYSE American stocks and depositary receipts. Results appear from a bundled snapshot.
 - Six featured companies have locally stored daily closes and directly sourced SEC earnings. Each stock page links to its price source and filing. Cards show the change since the preceding close and a sparkline covering the last 22 available sessions. Chart-period changes compare the first and last displayed closes.
 - Earnings compare standalone fiscal quarters with the corresponding prior-year quarter from the same filing. This can predate a more recent earnings announcement or a fourth quarter available only through annual totals.
 - Other stock pages use TradingView industry classifications, reported quarterly earnings and an embedded chart. Data availability varies by issuer. The chart needs an internet connection and links to TradingView. The financial figures show the reporting currency.
 - Every company page includes key statistics, earnings forecasts, workforce figures and listing details from the dated TradingView directory. The page identifies unavailable values. Expand the glossary for plain-language explanations.
+- Compare up to four directory listings at once. Share a selection with a URL like `#compare/META/JPM/V`. Open a row label for an explanation. Quarterly growth uses the featured filing or TradingView year-over-year figures. One-month price change has its own observation date.
+- Company explanations use positive revenue and reported net income to illustrate net margin. If quarterly inputs are unavailable, Folio labels the annual fallback or explains why margin is unavailable. The comparison table separates quarterly and annual margins.
 - Language and watchlist preferences are saved in the browser on the current device.
 
 ## Refresh the snapshots

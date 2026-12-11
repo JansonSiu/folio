@@ -1,3 +1,4 @@
+import { insight, comparison } from "./research.js";
 import { earningsCall } from "./earnings-call.js";
 import { companyFacts } from "./company-facts.js";
 import { companies, locales, t } from "./copy.js";
@@ -40,6 +41,7 @@ const esc = (v) =>
       ],
   );
 const paths = {
+  compare: '<path d="M3 20h18M6 16v-6h4v6zm8 0V4h4v12z"/>',
   explore: '<circle cx="12" cy="12" r="9"/><path d="m16 8-3 5-5 3 3-5z"/>',
   saved: '<path d="M6 4h12v16l-6-4-6 4z"/>',
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
@@ -107,15 +109,16 @@ function book(s) {
     "</button>"
   );
 }
-function nav(isSaved) {
+function nav(isSaved, comparing) {
   document.querySelector("#nav").innerHTML = [
-    ["explore", "#", !isSaved],
+    ["explore", "#", !isSaved && !comparing],
+    ["compare", comparing ? location.hash : "#compare", comparing],
     ["saved", "#watchlist", isSaved],
   ]
     .map(
       ([k, h, a]) =>
         '<a href="' +
-        h +
+        esc(h) +
         '" class="' +
         (a ? "active" : "") +
         '" ' +
@@ -218,7 +221,7 @@ function searchBox() {
     '"><kbd class="key">/</kbd></div><div class="suggest" role="listbox" id="suggest"></div></div>'
   );
 }
-function bindSearch() {
+function bindSearch(select = route, exclude = []) {
   const q = document.querySelector("#query"),
     box = document.querySelector("#suggest");
   let matches = [],
@@ -234,14 +237,14 @@ function bindSearch() {
   async function search() {
     hide();
     const value = q.value.trim();
-    if (value.length < 2) return;
+    if (!value.length) return;
     const id = searchVersion;
     box.innerHTML = "<div>" + tr("loading") + "</div>";
     q.setAttribute("aria-expanded", "true");
     try {
       const results = await searchCompanies(value, lang);
       if (id !== searchVersion) return;
-      matches = results.slice(0, 7);
+      matches = results.filter(m => !exclude.includes(m.symbol)).slice(0, 7);
       box.innerHTML = matches.length
         ? matches
             .map(
@@ -269,7 +272,7 @@ function bindSearch() {
   q.onfocus = search;
   q.onblur = () => setTimeout(hide, 140);
   function choose(i) {
-    if (matches[i]) location.hash = route(matches[i].symbol);
+    if (matches[i]) location.hash = select(matches[i].symbol);
   }
   box.onmousedown = (e) => e.preventDefault();
   box.onclick = (e) => {
@@ -364,7 +367,7 @@ function title(s, name) {
     esc(name) +
     "</h1></div>" +
     book(s) +
-    "</div>"
+    '<a class="compareLink" href="#compare/' + encodeURIComponent(s) + '">' + icon("compare") + tr("compare") + "</a></div>"
   );
 }
 function chart(s) {
@@ -453,49 +456,6 @@ function link(url, text) {
     "</a>"
   );
 }
-function earningsReadout(e) {
-  const change = e.revenue / e.revenuePrior - 1;
-  const changeText = new Intl.NumberFormat(lang, {
-    style: "percent",
-    maximumFractionDigits: 1,
-  }).format(Math.abs(change));
-  const sales =
-    change === 0
-      ? loc([
-          "Sales were unchanged from a year earlier.",
-          "營收與去年同期持平。",
-          "营收与去年同期持平。",
-        ])
-      : loc([
-          "Sales were " +
-            changeText +
-            (change > 0 ? " higher" : " lower") +
-            " than in the same quarter last year.",
-          "營收較去年同期" +
-            (change > 0 ? "增加" : "減少") +
-            " " +
-            changeText +
-            "。",
-          "营收较去年同期" +
-            (change > 0 ? "增加" : "减少") +
-            " " +
-            changeText +
-            "。",
-        ]);
-  if (e.revenue <= 0 || e.netIncome < 0) return sales;
-  const cents = Math.round((e.netIncome / e.revenue) * 100);
-  return (
-    sales +
-    " " +
-    loc([
-      "For every dollar of sales, the company kept about " +
-        cents +
-        " cents in profit.",
-      "每 1 美元營收中，約有 " + cents + " 美仙成為淨利潤。",
-      "每 1 美元营收中，约有 " + cents + " 美分成为净利润。",
-    ])
-  );
-}
 function detail(s) {
   const c = companies[s],
     e = data[s].earnings;
@@ -520,9 +480,9 @@ function detail(s) {
     tr("quarter") +
     " " +
     date(e.end) +
-    '</p></div></div><p class="readout">' +
-    earningsReadout(e) +
-    '</p><section class="earnGrid">' +
+    '</p></div></div>' +
+    insight(e, lang) +
+    '<section class="earnGrid">' +
     ["revenue", "netIncome", "eps"]
       .map(
         (k, i) =>
@@ -597,7 +557,21 @@ async function renderPage(id) {
     s = hash.startsWith("stock/")
       ? decodeURIComponent(hash.slice(6)).toUpperCase()
       : "";
-  nav(hash === "watchlist");
+  const comparing = hash === "compare" || hash.startsWith("compare/");
+  nav(hash === "watchlist", comparing);
+  if (comparing) {
+    document.title = tr("compare") + " · Folio";
+    const symbols = hash === "compare" ? ["AAPL","MSFT","NVDA"] :
+      [...new Set(hash.split("/").slice(1, 5).map(x => decodeURIComponent(x).toUpperCase()))];
+    const results = await Promise.all(symbols.map(lookupCompany));
+    if (id !== version) return;
+    const rows = results.filter((c,i) => c && c.symbol === symbols[i]);
+    const chosen = rows.map(c => c.symbol);
+    const add = symbol => "#compare/" + [...chosen, symbol].map(encodeURIComponent).join("/");
+    main.innerHTML = comparison(rows, {lang, data, esc, logo, searchBox, add, tr, date, route});
+    if (chosen.length < 4) bindSearch(add, chosen);
+    return;
+  }
   document.title =
     (s ? s + " · " : hash === "watchlist" ? tr("saved") + " · " : "") + "Folio";
   if (hash === "watchlist") return watch(id);
@@ -633,6 +607,7 @@ async function renderPage(id) {
     title(s, c.name) +
     '<div id="external"></div>';
   mountExternalProfile(document.querySelector("#external"), c, lang);
+  main.insertAdjacentHTML("beforeend", insight({revenue:c.revenue, netIncome:c.income}, lang, c.facts));
   main.append(companyFacts(c, lang), earningsCall(lang));
 }
 main.addEventListener("click", (e) => {

@@ -1,5 +1,6 @@
 export const locales = ["en", "zh-Hant", "zh-Hans"];
 const strings = {
+  compare: ["Compare", "比較", "对比"],
   explore: ["Explore", "探索", "探索"],
   saved: ["Watchlist", "觀察清單", "自选列表"],
   hero: ["Stock research,", "股票研究，", "股票研究，"],

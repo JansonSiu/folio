@@ -154,7 +154,8 @@ function score(company, term) {
 
 export async function searchCompanies(query) {
   const term = fold(query);
-  if (term.length < 2) return [];
+  if (!term) return [];
+  if (term.length === 1) return (await directory()).filter(c => c.tickerKey === term);
   const matches = [];
   for (const company of await directory()) {
     const rank = score(company, term);

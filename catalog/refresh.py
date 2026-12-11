@@ -23,6 +23,10 @@ CONFIG = {
 # Append compact fact arrays to the existing directory rows. The exported keys
 # preserve their meanings if the source field order changes in a later refresh.
 FACT_FIELDS = {
+    "revenueGrowth": "total_revenue_yoy_growth_fq",
+    "incomeGrowth": "net_income_yoy_growth_fq",
+    "priceMonth": "Perf.1M",
+    "priceDate": "last_bar_update_time",
     "marketCap": "market_cap_basic",
     "dividendYield": "dividends_yield_current",
     "pe": "price_earnings_ttm",
@@ -45,7 +49,7 @@ FACT_FIELDS = {
     "quoteCurrency": "currency",
     "forecastPeriodEnd": "earnings_release_next_calendar_date",
 }
-DATE_KEYS = {"nextReport", "ipoDate", "fiscalYearEnd", "forecastPeriodEnd"}
+DATE_KEYS = {"priceDate", "nextReport", "ipoDate", "fiscalYearEnd", "forecastPeriodEnd"}
 WHOLE_KEYS = {"marketCap", "annualIncome", "annualRevenue", "floatShares",
               "revenueEstimate", "employees"}
 
