@@ -1,4 +1,4 @@
-import { locales } from "./copy.js";
+import { locales, t as label } from "./copy.js";
 
 const lessons = [
   {
@@ -66,7 +66,7 @@ export function learningCentre(main, lang, topic, read, write) {
   const stored = read("lessons", []);
   const completed = new Set(lessons.filter(l => Array.isArray(stored) && stored.includes(l.id)).map(l => l.id));
   const current = lessons.find(l => l.id === topic);
-  const heading = t("Learning centre","學習中心","学习中心");
+  const heading = label("learn", lang);
   if (!current) {
     const next = lessons.find(l => !completed.has(l.id)) || lessons[0];
     main.innerHTML = `<section class="academy"><div class="studyHero"><div><h1>${heading}</h1>
