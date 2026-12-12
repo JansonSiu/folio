@@ -983,7 +983,12 @@ footer {
 .lesson h1 {margin-top:30px;font-size:clamp(32px,5vw,48px);}
 .lesson p,.lesson blockquote {font-size:17px;}
 .lesson blockquote {margin:24px 0;padding:18px 22px;background:#f4f1fc;border-left:3px solid #9575ca;line-height:1.65;}
-.quiz h2 {font-size:21px;}
+.quiz h2 {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.4;
+}
 .quiz button {margin:0 10px 5px 0;}
 .quiz button[data-result="correct"] {background:#d5f0df;color:#215234;}
 .quiz button[data-result="retry"] {background:#ffe7d6;color:#7c390c;}
