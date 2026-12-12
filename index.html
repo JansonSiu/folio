@@ -10,8 +10,8 @@
     />
     <title>Folio — Stock research for beginners</title>
     <link rel="icon" href="./assets/folio.svg" />
-    <link rel="stylesheet" href="./style.css" />
-    <script type="module" src="./app.js"></script>
+    <link rel="stylesheet" href="./style.css?v=locale-2" />
+    <script type="module" src="./app.js?v=locale-2"></script>
   </head>
   <body>
     <header>
@@ -21,13 +21,6 @@
         >
         <nav id="nav"></nav>
         <div class="language-picker">
-          <button
-            type="button"
-            id="language"
-            aria-expanded="false"
-            aria-controls="language-options"
-            aria-label="Language: English"
-          >
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
@@ -39,17 +32,11 @@
               <ellipse cx="12" cy="12" rx="4.2" ry="9" />
               <path d="M3.8 8.5q8.2 3 16.4 0M3.8 15.5q8.2-3 16.4 0" />
             </svg>
-            <span id="language-code">EN</span>
-          </button>
-          <div id="language-options" hidden>
-            <button type="button" data-locale="en" lang="en">English</button>
-            <button type="button" data-locale="zh-Hant" lang="zh-Hant">
-              繁體中文
-            </button>
-            <button type="button" data-locale="zh-Hans" lang="zh-Hans">
-              简体中文
-            </button>
-          </div>
+          <select id="language" aria-label="Language">
+            <option value="en" lang="en">English</option>
+            <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+            <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+          </select>
         </div>
       </div>
     </header>

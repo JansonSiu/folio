@@ -646,57 +646,15 @@ main.addEventListener("click", (e) => {
     document.querySelector('[data-range="' + range + '"]').focus();
   }
 });
-const languageButton = document.querySelector("#language");
-const languageOptions = document.querySelector("#language-options");
-const choices = [...languageOptions.querySelectorAll("button")];
+const languageSelect = document.querySelector("#language");
 function syncLanguagePicker() {
-  const index = locales.indexOf(lang);
-  document.querySelector("#language-code").textContent = ["EN", "繁", "简"][
-    index
-  ];
-  languageButton.setAttribute(
-    "aria-label",
-    ["Language", "語言", "语言"][index] + " · " + choices[index].textContent,
-  );
-  choices.forEach((b) =>
-    b.setAttribute("aria-pressed", String(b.dataset.locale === lang)),
-  );
+  languageSelect.value = lang;
+  languageSelect.setAttribute("aria-label", loc(["Language", "語言", "语言"]));
 }
-function toggleLanguages(open, restoreFocus = false) {
-  languageOptions.hidden = !open;
-  languageButton.setAttribute("aria-expanded", String(open));
-  if (open) choices[locales.indexOf(lang)].focus();
-  else if (restoreFocus) languageButton.focus();
-}
-languageButton.onclick = () => toggleLanguages(languageOptions.hidden);
-languageOptions.onclick = (event) => {
-  const option = event.target.closest("[data-locale]");
-  if (!option) return;
-  lang = option.dataset.locale;
+languageSelect.addEventListener("change", () => {
+  lang = languageSelect.value;
   write("language", lang);
-  toggleLanguages(false, true);
   render();
-};
-const picker = languageButton.parentElement;
-picker.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !languageOptions.hidden) {
-    event.preventDefault();
-    toggleLanguages(false, true);
-  }
-  if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-  event.preventDefault();
-  if (languageOptions.hidden) return toggleLanguages(true);
-  const direction = event.key === "ArrowDown" ? 1 : -1;
-  choices[
-    (choices.indexOf(document.activeElement) + direction + choices.length) %
-      choices.length
-  ].focus();
-});
-document.addEventListener("pointerdown", (event) => {
-  if (!picker.contains(event.target)) toggleLanguages(false);
-});
-picker.addEventListener("focusout", (event) => {
-  if (!picker.contains(event.relatedTarget)) toggleLanguages(false);
 });
 window.addEventListener("hashchange", () => {
   range = 3;
