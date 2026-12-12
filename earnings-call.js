@@ -26,9 +26,9 @@ const simplerTerms = [
 ];
 
 function plainEnglish(text) {
-  let result = text.replace(/(?<![\w.,])([+-]?\d+(?:,\d{3})*(?:\.\d+)?)\s*(?:basis points?|bps)\b/gi, (_, amount) => {
+  let result = text.replace(/(^|[^\w.,])([+-]?\d+(?:,\d{3})*(?:\.\d+)?)\s*(?:basis points?|bps)\b/gi, (_, prefix, amount) => {
     const points = Number(amount.replaceAll(",", "")) / 100;
-    return points + (Math.abs(points) === 1 ? " percentage point" : " percentage points");
+    return prefix + points + (Math.abs(points) === 1 ? " percentage point" : " percentage points");
   });
   for (const [pattern, replacement] of simplerTerms) result = result.replace(pattern, replacement);
   return result.replace(/(^|[.!?]\s+)([a-z])/g, (_, start, letter) => start + letter.toUpperCase());
