@@ -96,7 +96,7 @@ nav a {
   border-radius: 10px;
   color: var(--muted);
 }
-nav .active {
+nav .active, .calcMenu a[aria-current="page"] {
   background: #f0ecfc;
   color: #5e46bc;
 }
@@ -880,7 +880,7 @@ footer {
 }
 .earnings-call textarea:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
 
-.earnings-call button {
+.earnings-call button, .studyButton {
   margin-top: 14px;
   padding: 9px 14px;
   border: 0;
@@ -890,12 +890,12 @@ footer {
   font-size: 14px;
   font-weight: 600;
 }
-.earnings-call button:hover { filter: brightness(.94); }
+.earnings-call button:hover, .studyButton:hover { filter: brightness(.94); }
 .call-results:not(:empty) { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
 .call-results p { margin: 5px 0 14px; }
 .call-results p:last-child { margin-bottom: 0; }
 
-.compareLink, .compareTools a {
+.compareLink, .compareTools a, .quiz button {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -906,7 +906,7 @@ footer {
   font-size: 14px;
   font-weight: 600;
 }
-.compareLink:hover, .compareTools a:hover { background: #ded5fd; }
+.compareLink:hover, .compareTools a:hover, .quiz button:hover { background: #ded5fd; }
 .readout {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -961,3 +961,49 @@ footer {
   nav {order:3; width:100%; justify-content:space-between;}
   nav a {justify-content:center; flex:1;}
 }
+
+.academy {max-width:1080px;margin:0 auto;}
+.academy h1 {font-size:clamp(36px,5vw,64px);letter-spacing:-.055em;line-height:1.05;margin:12px 0 22px;}
+.studyHero {background:linear-gradient(115deg,#191925 24%,#212034 66%,#302a49);color:white;border-radius:25px;padding:clamp(24px,5vw,58px);display:grid;grid-template-columns:2fr 1fr;gap:8%;align-items:center;}
+.studyHero p,.lesson p,.calcPanel>p {line-height:1.65;max-width:64ch;}
+.studyHero p {color:#e2dbf4;}
+.quiz button {border:0;}
+.studyButton {display:inline-block;margin-top:8px;corner-shape:squircle;}
+.studyHero label {border-left:1px solid #655a80;padding-left:22px;color:#d8ccef;}
+.studyHero label strong {display:block;color:white;font-size:34px;margin:8px 0;}
+.academy progress {accent-color:#b69af8;width:100%;height:12px;}
+.lessonList,.calcPanel,.lesson {background:white;border:1px solid var(--line);border-radius:18px;}
+.lessonList {margin-top:24px;overflow:hidden;}
+.lessonList a {display:flex;align-items:center;gap:18px;padding:22px;border-bottom:1px solid var(--line);}
+.lessonList a:last-child {border:0;}
+.lessonList a:hover,.calcMenu a:hover {background:#f4f0fc;}
+.lessonList a>span:last-child {margin-left:auto;color:var(--violet);}
+.lessonNo {color:var(--muted);font-variant-numeric:tabular-nums;}
+.lesson {max-width:780px;padding:clamp(20px,5vw,52px);}
+.lesson h1 {margin-top:30px;font-size:clamp(32px,5vw,48px);}
+.lesson p,.lesson blockquote {font-size:17px;}
+.lesson blockquote {margin:24px 0;padding:18px 22px;background:#f4f1fc;border-left:3px solid #9575ca;line-height:1.65;}
+.quiz h2 {font-size:21px;}
+.quiz button {margin:0 10px 5px 0;}
+.quiz button[data-result="correct"] {background:#d5f0df;color:#215234;}
+.quiz button[data-result="retry"] {background:#ffe7d6;color:#7c390c;}
+.studyLinks,.calcMenu {display:flex;flex-wrap:wrap;gap:10px;}
+.studyLinks {border-top:1px solid var(--line);padding-top:20px;justify-content:space-between;color:var(--violet);font-weight:600;}
+.calcMenu {margin:0 0 22px;}
+.calcMenu a {padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--muted);font-weight:600;font-size:14px;}
+
+.calcPanel {padding:clamp(18px,4vw,42px);}
+.calcPanel h2 {font-size:28px;margin:0;}
+.calcPanel>p,.chartAxis {color:var(--muted);}
+.calcLayout {display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px;}
+.calcFields {display:grid;align-content:start;gap:14px;}
+.calcFields label {display:grid;gap:6px;font-size:14px;font-weight:600;}
+.calcFields input:not([type=range]),.calcFields select {width:100%;border:1px solid #bdbbc9;border-radius:9px;padding:10px;font:inherit;background:white;color:var(--ink);}
+.calcFields input[type=range] {width:100%;accent-color:var(--violet);}
+.calcResult {background:#f1edfb;border-radius:16px;padding:22px;line-height:1.6;color:#483765;overflow-wrap:anywhere;}
+.calcResult strong {display:block;font-size:clamp(25px,3.5vw,44px);letter-spacing:-.04em;}
+.growthBars {margin:20px 0 8px;height:100px;border-bottom:1px solid #aaa1b9;display:flex;align-items:end;gap:2px;}
+.growthBars i {flex:1;background:#9275ca;border-radius:3px 3px 0 0;}
+.chartAxis {display:flex;justify-content:space-between;font-size:13px;}
+@media(max-width:780px){.top {flex-wrap:wrap;height:auto;padding:10px 0;gap:4px;}nav {width:100%;order:3;justify-content:space-between;}nav a {justify-content:center;flex:1;}}
+@media(max-width:600px){.calcLayout,.studyHero {grid-template-columns:1fr;gap:20px;}.studyHero label {border:0;padding:0;}.studyHero label strong {display:inline-block;font-size:18px;margin:0 10px;}.studyHero progress {display:block;}.lessonList a {padding:16px;gap:10px;}nav a {font-size:12px;padding:8px 3px;}.calcMenu {gap:6px;}}

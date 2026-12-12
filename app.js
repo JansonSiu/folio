@@ -1,3 +1,5 @@
+import { learningCentre } from "./learning.js";
+import { calculators } from "./calculators.js";
 import { insight, comparison } from "./research.js";
 import { earningsCall } from "./earnings-call.js";
 import { companyFacts } from "./company-facts.js";
@@ -41,6 +43,8 @@ const esc = (v) =>
       ],
   );
 const paths = {
+  learn: '<path d="M3 5q4-2 9 1 5-3 9-1v13q-4-2-9 1-5-3-9-1zM12 6v13"/>',
+  calculators: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 7h8M8 12h2m4 0h2m-8 4h2m4 0h2"/>',
   compare: '<path d="M3 20h18M6 16v-6h4v6zm8 0V4h4v12z"/>',
   explore: '<circle cx="12" cy="12" r="9"/><path d="m16 8-3 5-5 3 3-5z"/>',
   saved: '<path d="M6 4h12v16l-6-4-6 4z"/>',
@@ -109,10 +113,12 @@ function book(s) {
     "</button>"
   );
 }
-function nav(isSaved, comparing) {
+function nav(isSaved, comparing, section) {
   document.querySelector("#nav").innerHTML = [
-    ["explore", "#", !isSaved && !comparing],
+    ["explore", "#", !isSaved && !comparing && !section],
     ["compare", comparing ? location.hash : "#compare", comparing],
+    ["learn", "#learn", section === "learn"],
+    ["calculators", "#calculators", section === "calculators"],
     ["saved", "#watchlist", isSaved],
   ]
     .map(
@@ -558,7 +564,15 @@ async function renderPage(id) {
       ? decodeURIComponent(hash.slice(6)).toUpperCase()
       : "";
   const comparing = hash === "compare" || hash.startsWith("compare/");
-  nav(hash === "watchlist", comparing);
+  const [section, topic] = hash.split("/");
+  const educational = ["learn", "calculators"].includes(section);
+  nav(hash === "watchlist", comparing, educational ? section : "");
+  if (educational) {
+    document.title = tr(section) + " · Folio";
+    if (section === "learn") learningCentre(main, lang, topic, read, write);
+    else calculators(main, lang, topic, data);
+    return;
+  }
   if (comparing) {
     document.title = tr("compare") + " · Folio";
     const symbols = hash === "compare" ? ["AAPL","MSFT","NVDA"] :

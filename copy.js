@@ -1,5 +1,7 @@
 export const locales = ["en", "zh-Hant", "zh-Hans"];
 const strings = {
+  learn: ["Learn", "學習", "学习"],
+  calculators: ["Calculators", "計算機", "计算器"],
   compare: ["Compare", "比較", "对比"],
   explore: ["Explore", "探索", "探索"],
   saved: ["Watchlist", "觀察清單", "自选列表"],
